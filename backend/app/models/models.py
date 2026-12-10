@@ -9,6 +9,10 @@ class Novel(Base):
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String, index=True)
     description = Column(Text)
+    # New fields for the Wizard
+    plot_type = Column(String)  # e.g., "Original", "Fanfic", "Alternate Universe"
+    references = Column(JSON)    # List of sources/characters to reference
+    
     world_bible = Column(JSON)  # Compact rules, tone, style
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
     

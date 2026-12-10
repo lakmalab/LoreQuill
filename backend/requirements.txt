@@ -5,3 +5,5 @@ pydantic
 openai
 python-multipart
 python-dotenv
+chromadb
+sentence-transformers

@@ -1,12 +1,21 @@
 export const API_BASE_URL = "http://localhost:8000";
 
-export async function fetchNovels() {
+export type Novel = {
+  id: number;
+  title: string;
+  description: string;
+  plot_type?: string;
+  references?: string[];
+  world_bible?: any;
+};
+
+export async function fetchNovels(): Promise<Novel[]> {
   const res = await fetch(`${API_BASE_URL}/novels`);
   if (!res.ok) throw new Error("Failed to fetch novels");
   return res.json();
 }
 
-export async function createNovel(novel: { title: string; description: string; world_bible?: any }) {
+export async function createNovel(novel: { title: string; description: string; plot_type: string; references: string[]; world_bible?: any }) {
   const res = await fetch(`${API_BASE_URL}/novels`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -56,5 +65,15 @@ export async function generateChapter(req: { novel_id: number; chapter_number: n
     }
     throw new Error(message);
   }
+  return res.json();
+}
+
+export async function saveChapter(req: { novel_id: number; volume_id: number; chapter_number: number; title: string; content: string; summary?: string; state_diffs?: any }) {
+  const res = await fetch(`${API_BASE_URL}/chapters`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(req),
+  });
+  if (!res.ok) throw new Error("Failed to save chapter");
   return res.json();
 }
